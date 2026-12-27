@@ -1,4 +1,4 @@
-from src import description
+from src import channels, description
 
 
 def test_build_description_template():
@@ -66,3 +66,29 @@ def test_cc_by_description_still_has_license_and_subscribe_link():
     assert "Creative Commons Attribution license (CC BY)" in d
     assert description.LICENSE_URL in d
     assert "Credit: " not in d
+
+
+def test_cc_by_description_has_hindi_english_mix():
+    d = description.build_description("d", "SrcChan", "https://yt/x", "T")
+    assert "Poori kahani ek hi video mein!" in d
+    assert "हिंदी और English dono mein samjhiye" in d
+    assert "Ye video SrcChan ke recap par bana hai." in d
+    assert description.PANELS_LINE_HI in d
+
+
+def test_permission_description_has_hindi_english_mix():
+    d = description.build_permission_description("टाइटल", "@TohidExplain")
+    assert "Full kahani, bina ruke." in d
+    assert "हिंदी और English दोनों में" in d
+    assert "original creator" in d
+    low = d.lower()
+    for bad in description.FORBIDDEN_PERMISSION_PHRASES:
+        assert bad not in low
+
+
+def test_default_language_includes_both_hindi_and_english():
+    en = channels.get_channels("en")
+    hi = channels.get_channels("hi")
+    both = channels.get_channels("all")
+    assert en and hi
+    assert {c["language"] for c in both} == {"en", "hi"}

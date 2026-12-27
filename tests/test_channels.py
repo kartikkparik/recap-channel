@@ -1,10 +1,13 @@
 from src import channels
 
 
-def test_default_channels_are_all_english_with_ids():
-    assert len(channels.DEFAULT_CHANNELS) >= 8
-    assert all(c["language"] == "en" for c in channels.DEFAULT_CHANNELS)
+def test_default_channels_include_hindi_and_english_with_ids():
+    assert len(channels.DEFAULT_CHANNELS) >= 10
+    langs = {c["language"] for c in channels.DEFAULT_CHANNELS}
+    assert langs == {"en", "hi"}
     assert all(c.get("id") for c in channels.DEFAULT_CHANNELS)
+    ids = [c["id"] for c in channels.DEFAULT_CHANNELS]
+    assert len(ids) == len(set(ids))
 
 
 def test_english_channels_are_cc_by():

@@ -7,7 +7,7 @@ def test_parse_args_defaults():
     args = cli.parse_args([])
     assert args.count == 1
     assert args.dry_run is False
-    assert args.language == "en"
+    assert args.language == "all"
     assert args.min_duration == 1200
 
 
