@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "Source channel key or handle (blank = all default English channels)"
+        description: "Source channel key or handle (blank = all default Hindi + English channels)"
         required: false
         default: ""
         type: string
       language:
         description: "Language set"
         required: false
-        default: "en"
+        default: "all"
         type: choice
         options: [en, hi, all]
       count:
