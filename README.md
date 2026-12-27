@@ -20,14 +20,15 @@ once per day, fully on GitHub Actions (no PC).
    " | Anime Recap Vault", generates a thumbnail, uploads publicly, posts a pinned comment.
 6. Commits the updated seen list, upload log and reuse manifest back to the repo.
 
-## Source channels (English default)
+## Source channels (Hindi + English together)
 
-Manga Explained, Omoshiroi Recap, Anime Recaps, KAI Manhwa Recap,
-Your Manhwa Recap, Anime Meets Culture Recap Edition, Conan Recap Manhwa,
-Anime Recap.
+English CC BY sources: Manhwa Recaps Full - Midnight, GOD TECH, Anime Recaps,
+Kone Recap, RinCaps, EIJI RECAP, Finix Recap, AniPlot Recap, NoLimitRecap.
 
-Hindi channel (TOHID EXPLAIN) is kept in the list but only used when
-`--language hi` is passed; the channel is English-only for now.
+Hindi sources: GOD TECH (CC BY) and TOHID EXPLAIN (written permission, credit only).
+
+The pipeline uses both Hindi and English sources together by default
+(`--language all`). `--language en` or `--language hi` restricts it to one set.
 
 ## Setup
 
@@ -50,19 +51,22 @@ python -m src.cli --source manga_explained --count 1
 Built in code (`src/description.py`):
 
 ```
-<hook line>
+<Hinglish hook line: Catch up on {title} ... Poori kahani ek hi video mein!>
 
+Ye video {Channel} ke recap par bana hai. Poora credit unhi ko jata hai.
 This video reuses a recap by {Channel}, shared under the Creative Commons
 Attribution license (CC BY). All credit goes to them. Subscribe: {channel URL}
 
+<Hinglish value-add line, Hindi + English mix>
+
 Original title: {title}
 Creator: {creator}
-Source: {source URL}
-License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+License: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
 
 {hashtags}
 
 Manga panels and artwork belong to their respective authors and publishers.
+मांगा के पैनल और आर्टवर्क उनके संबंधित लेखकों तथा प्रकाशकों के हैं।
 ```
 
 Never contains "fair use", "no copyright intended" or "I do not own".

@@ -63,9 +63,9 @@ def prepare_cookies_file():
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="YouTube->YouTube recap re-upload pipeline")
-    p.add_argument("--source", help="Source channel key or handle (default: all default English channels)")
-    p.add_argument("--language", default="en", choices=["en", "hi", "all"],
-                   help="Language set to use (default: en)")
+    p.add_argument("--source", help="Source channel key or handle (default: all default Hindi + English channels)")
+    p.add_argument("--language", default="all", choices=["en", "hi", "all"],
+                   help="Language set to use (default: all = Hindi + English)")
     p.add_argument("--count", type=int, default=1, help="Number of videos to upload (default: 1)")
     p.add_argument("--dry-run", action="store_true", help="Do not download/upload; just pick and print")
     p.add_argument("--min-duration", type=int, default=20 * 60, help="Min duration seconds (default 1200)")

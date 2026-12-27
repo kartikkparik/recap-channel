@@ -69,10 +69,25 @@ HINDI_CHANNELS = [
     },
 ]
 
-# Default source set: English only.
-DEFAULT_CHANNELS = [c for c in ENGLISH_CHANNELS]
-
 ALL_CHANNELS = ENGLISH_CHANNELS + HINDI_CHANNELS
+
+
+def _dedupe_by_id(channels):
+    """Keep one entry per channel id, in list order."""
+    seen_ids = set()
+    unique = []
+    for c in channels:
+        cid = (c.get("id") or "").strip().lower()
+        if cid:
+            if cid in seen_ids:
+                continue
+            seen_ids.add(cid)
+        unique.append(c)
+    return unique
+
+
+# Default source set: Hindi and English together.
+DEFAULT_CHANNELS = _dedupe_by_id(ALL_CHANNELS)
 
 
 def get_channels(language="en", keys=None):
