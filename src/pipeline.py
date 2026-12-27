@@ -337,7 +337,7 @@ def run_pipeline(config):
     if config.get("source_keys"):
         channel_list = ch_mod.get_channels("all", keys=config["source_keys"])
     else:
-        lang = config.get("language", "en")
+        lang = config.get("language", "all")
         channel_list = ch_mod.get_channels(lang)
     if not channel_list:
         channel_list = ch_mod.DEFAULT_CHANNELS
